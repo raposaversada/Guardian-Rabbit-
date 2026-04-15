@@ -2,13 +2,13 @@
 
 FocusNow is a Chrome extension designed to help you stay focused by blocking distracting websites. It supports both traditional websites and modern Single Page Applications (SPA), ensuring a more reliable blocking experience.
 
-Features
-Block any website you choose
-Optional scheduling (block only during specific times)
-Smart blocking for SPA-based sites (like Twitter/X)
+Features:
+Block any website you choose /
+Optional scheduling (block only during specific times)/
+/Smart blocking for SPA-based sites (like Twitter/X)/
 Dual-layer blocking system:
 Network-level blocking (declarativeNetRequest)
-Runtime detection (content.js)
+Runtime detection (content.js)/
 Unlock confirmation system (prevents impulsive disabling)
 
 📂 Project Structure
