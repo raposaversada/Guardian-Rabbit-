@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <title>BLOCKED - The guardian rabbit did what had to be done.</title>
+  <link rel="stylesheet" href="blocked.css" />
+</head>
+<body>
+
+  <div class="bg-circles">
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+    <div class="circle c3"></div>
+  </div>
+
+  <div class="card">
+    <div class="rabbit-wrapper">
+      <span class="rabbit-emoji">🐰</span>
+      <span class="tear tear1">💧</span>
+      <span class="tear tear2">💧</span>
+    </div>
+
+    <h1>The rabbit is sad about what you're trying to do.</h1>
+
+    <p class="message">You've set up a block for this site.<br/>The rabbit believes in you! 🥺</p>
+
+    <div id="siteBadge" class="site-name" style="display:none"></div>
+
+    <div class="divider"></div>
+
+    <p class="encouragement"> Use this time for something productive!</p>
+  </div>
+
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const site = params.get('site');
+    if (site) {
+      const badge = document.getElementById('siteBadge');
+      badge.textContent = site;
+      badge.style.display = 'inline-block';
+    }
+    setTimeout(() => history.back(), 10000);
+  </script>
+
+</body>
+</html>

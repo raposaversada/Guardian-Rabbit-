@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    
+<div class="header">
+  <div class="rabbit-icon">🐰</div>
+  <div class="header-text">
+    <h1>Guardian Rabbit</h1>
+    <p>The protector of your focus</p>
+  </div>
+  <span class="status-badge inactive" id="statusBadge">INACTIVE</span>
+</div>
+
+<div class="tabs">
+  <button class="tab active" data-tab="sites">Sites</button>
+  <button class="tab" data-tab="schedule">Schedules</button>
+</div>
+
+<div class="panel active" id="tab-sites">
+  <div class="toggle-section">
+    <div>
+      <div class="toggle-label">Block</div>
+      <div class="toggle-sub" id="toggleSub">Enable to block websites.</div>
+    </div>
+    <label class="toggle-switch">
+      <input type="checkbox" id="mainToggle">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="section-title">Blocked Websites</div>
+  <div class="input-row">
+    <input class="site-input" id="siteInput" placeholder="ex: youtube.com" />
+    <button class="btn btn-add" id="addSiteBtn">+ Add Site</button>
+  </div>
+  <div class="sites-list" id="sitesList">
+    <div class="empty-state">None sites added yet 🐇</div>
+  </div>
+</div>
+
+<div class="panel" id="tab-schedule">
+  <div class="section-title">Block Schedules</div>
+  <div id="schedulesList"></div>
+  <button class="btn-new-schedule" id="addScheduleBtn">+ New Schedule</button>
+
+  
+  <div class="schedule-card" id="scheduleForm" style="display:none; margin-top:10px;">
+    <div class="schedule-row">
+      <label>From</label>
+      <input type="time" class="time-input" id="startTime" value="09:00">
+      <span class="time-sep">→</span>
+      <label>To</label>
+      <input type="time" class="time-input" id="endTime" value="18:00">
+    </div>
+    <div class="section-title" style="margin-top:8px;">Dias da semana</div>
+    <div class="days-row" id="daysRow">
+      <button class="day-btn selected" data-day="1">Seg</button>
+      <button class="day-btn selected" data-day="2">Ter</button>
+      <button class="day-btn selected" data-day="3">Qua</button>
+      <button class="day-btn selected" data-day="4">Qui</button>
+      <button class="day-btn selected" data-day="5">Sex</button>
+      <button class="day-btn" data-day="6">Sáb</button>
+      <button class="day-btn" data-day="0">Dom</button>
+    </div>
+    <div class="schedule-actions">
+      <button class="btn btn-cancel" id="cancelSchedule">Cancelar</button>
+      <button class="btn btn-save" id="saveSchedule">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de confirmação -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-rabbit">🐇</div>
+    <div class="modal-title">Hey, are you sure?</div>
+    <div class="modal-body" id="modalBody">The rabbit will be sad if you abandon your good habits now...</div>
+    <div class="attempts-indicator" id="attemptsIndicator">
+      <div class="dot" id="dot1"></div>
+      <div class="dot" id="dot2"></div>
+      <div class="dot" id="dot3"></div>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-stay" id="btnStay">Continuar bloqueado</button>
+      <button class="btn-confirm" id="btnConfirm">Desbloquear mesmo assim</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="popup.js"></script>
+</body>
+</html>
+
